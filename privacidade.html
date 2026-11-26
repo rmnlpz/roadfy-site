@@ -97,7 +97,7 @@
 <p class="idiomas-leg"><strong>Português</strong> · <a href="en/privacy.html" hreflang="en" lang="en">English</a> · <a href="es/privacidad.html" hreflang="es" lang="es">Español</a></p>
 
 <h1>Política de Privacidade do Roadfy</h1>
-<p class="data">Vigente desde 18 de novembro de 2026. Versão anterior: 28 de outubro de 2026.</p>
+<p class="data">Vigente desde 26 de novembro de 2026. Versão anterior: 18 de novembro de 2026.</p>
 
 <p>
   O Roadfy é um aplicativo para motociclistas de trilha: você grava o trajeto por
@@ -134,9 +134,15 @@
     para no meio não serve para nada.
   </p>
   <p>
-    A coleta acontece <strong>somente enquanto uma gravação está em andamento</strong>,
-    iniciada por você e sinalizada por uma notificação permanente enquanto dura.
-    Fora disso, o aplicativo não rastreia sua posição.
+    A coleta em segundo plano acontece <strong>somente enquanto uma gravação está em
+    andamento</strong>, iniciada por você e sinalizada por uma notificação permanente
+    enquanto dura.
+  </p>
+  <p>
+    Há um único outro uso contínuo da sua posição, e ele só existe se você o ligar:
+    a <strong>posição no grupo</strong> (seção 3). Ela é enviada apenas com o
+    aplicativo aberto na tela, nunca em segundo plano. Fora desses dois casos, o
+    aplicativo não rastreia sua posição.
   </p>
   <p>
     A permissão é pedida separadamente pelo sistema e pode ser revogada a qualquer
@@ -183,6 +189,11 @@
       para desenhar o caminho pela estrada. Esse serviço não recebe seu nome, seu
       e-mail nem seu identificador. O que fica guardado no Roadfy são só as paradas
       da rota que você salvar.</li>
+  <li>Quando você procura um lugar pelo nome, o texto digitado e o centro do mapa na
+      tela são enviados ao <strong>Google Places</strong>, a partir do nosso servidor,
+      para sugerir lugares próximos. O Google não recebe seu nome, seu e-mail nem seu
+      identificador. Se a busca do Google não estiver disponível, o aplicativo usa o
+      serviço de endereços do próprio Android.</li>
 </ul>
 
 <h3>Quando você usa a parte social</h3>
@@ -191,6 +202,15 @@
       seguir (enviados e recebidos).</li>
   <li>Rotas salvas no catálogo, rotas que você começou a percorrer e conclusões.</li>
   <li>Grupos que você criar ou dos quais participar, incluindo as mensagens do chat.</li>
+  <li><strong>Posição no grupo</strong>, só se você ligar o compartilhamento dentro de
+      um grupo. Enquanto a tela do grupo ou a aba Gravar estiver aberta, sua posição
+      atual é enviada a cada 20 segundos, e guardamos apenas a última. Ela deixa de
+      aparecer para os outros 15 minutos depois da última atualização e é apagada
+      quando você desliga o compartilhamento.</li>
+  <li><strong>Endereço de notificação do aparelho</strong>: um código que o sistema do
+      celular gera para receber avisos (quem seguiu, curtiu, comentou, convidou, ou o
+      início de um rolê de grupo), junto com o idioma do aparelho. Ele é apagado quando
+      você sai da conta naquele aparelho.</li>
   <li><strong>Denúncias e bloqueios.</strong> Ao denunciar um conteúdo, guardamos o que
       foi denunciado, o motivo que você escolheu, o texto que você escrever e a data.
       Ao bloquear alguém, guardamos quem você bloqueou e quando.</li>
@@ -304,6 +324,21 @@
     <td>Execução de contrato (art. 7º, V)</td>
   </tr>
   <tr>
+    <td>Texto da busca de lugares e centro do mapa</td>
+    <td>Sugerir e localizar lugares no planejador</td>
+    <td>Execução de contrato (art. 7º, V)</td>
+  </tr>
+  <tr>
+    <td>Posição no grupo</td>
+    <td>Mostrar aos participantes do grupo onde você está durante o rolê</td>
+    <td>Consentimento (art. 7º, I), dado ao ligar o compartilhamento</td>
+  </tr>
+  <tr>
+    <td>Endereço de notificação do aparelho</td>
+    <td>Avisar no celular sobre o que acontece na sua conta e nos seus grupos</td>
+    <td>Consentimento (art. 7º, I), dado pela permissão de notificações do sistema</td>
+  </tr>
+  <tr>
     <td>E-mail, para mensagens do aplicativo</td>
     <td>Confirmar cadastro, recuperar senha, responder contato</td>
     <td>Execução de contrato (art. 7º, V)</td>
@@ -332,6 +367,9 @@
   <li><strong>Cidades e estradas</strong>: aparecem junto do rolê publicado e, se você
       deixar ligado, no seu perfil.</li>
   <li><strong>Chat de grupo</strong>: visível apenas para os participantes daquele grupo.</li>
+  <li><strong>Posição no grupo</strong>: com o compartilhamento ligado, os participantes
+      daquele grupo que também estão compartilhando veem sua posição no mapa, com seu
+      nome e foto. Ninguém de fora do grupo a vê.</li>
 </ul>
 
 <div class="atencao">
@@ -403,6 +441,22 @@
     <td>Desenhar o caminho pela estrada entre os pontos</td>
   </tr>
   <tr>
+    <td>Google Places</td>
+    <td>O texto que você digita na busca de lugares e o centro do mapa, enviados pelo
+        nosso servidor, sem dados que identifiquem você</td>
+    <td>Sugerir e localizar lugares no planejador</td>
+  </tr>
+  <tr>
+    <td>Expo (serviço de notificações)</td>
+    <td>O endereço de notificação do aparelho e o texto do aviso</td>
+    <td>Entregar os avisos no celular</td>
+  </tr>
+  <tr>
+    <td>Google (Firebase Cloud Messaging)</td>
+    <td>O endereço de notificação do aparelho e o aviso</td>
+    <td>Levar o aviso até o aparelho Android</td>
+  </tr>
+  <tr>
     <td>Google Play</td>
     <td>A compra da assinatura, na sua conta Google</td>
     <td>Cobrar o Premium</td>
@@ -439,6 +493,9 @@
 <h2>8. Por quanto tempo guardamos</h2>
 <ul>
   <li>Enquanto sua conta existir.</li>
+  <li>O endereço de notificação, até você sair da conta naquele aparelho. A posição
+      no grupo, até você desligar o compartilhamento; e, desde a última atualização,
+      ela só aparece para os outros por 15 minutos.</li>
   <li>Ao excluir a conta, os dados são apagados imediatamente e de forma
       irreversível — inclusive as fotos.</li>
   <li><strong>Uma exceção, e o motivo dela:</strong> as rotas que você tiver
