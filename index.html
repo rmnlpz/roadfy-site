@@ -393,6 +393,40 @@
     .ficha-t.t2 { bottom: 12%; right: 0; }
   }
 
+  /* ---------- primeira tela: o que o app faz ---------- */
+  .heroi { padding: 34px 0 80px; }
+  .heroi .wrap { grid-template-columns: 1.12fr .88fr; align-items: start; }
+  .heroi .selo { margin-bottom: 18px; }
+  .heroi h1 { font-size: clamp(2.5rem, 4.6vw, 4.2rem); margin-bottom: 16px; }
+  .heroi .lead { margin-bottom: 22px; font-size: 1.08rem; }
+  .heroi .nota-mini { margin-top: 14px; }
+  .funcoes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 22px; }
+  .func {
+    position: relative; display: flex; flex-direction: column; gap: 2px; padding: 13px 12px 12px; text-decoration: none;
+    background: rgba(28,25,23,.82); border: 1px solid var(--borda); border-radius: 16px;
+    transition: border-color .15s, transform .15s, background .15s;
+  }
+  .func:hover, .func:focus-visible { border-color: var(--marca); background: var(--marca-escura); transform: translateY(-3px); }
+  .func svg { width: 24px; height: 24px; color: var(--marca); margin-bottom: 7px; }
+  .func b { font-size: .92rem; line-height: 1.2; letter-spacing: -.01em; }
+  .func span { color: var(--suave); font-size: .76rem; line-height: 1.3; }
+  .func.destaque { background: var(--marca-escura); border-color: rgba(86,255,149,.55); box-shadow: 0 0 34px -10px rgba(86,255,149,.55); }
+  .func em {
+    position: absolute; top: -8px; right: 8px; padding: 2px 7px; border-radius: 999px; background: var(--marca); color: #04130A;
+    font-style: normal; font-weight: 800; font-size: .6rem; letter-spacing: .08em; text-transform: uppercase;
+  }
+  .palco { height: min(740px, 110vw); }
+  .palco .celular { max-width: 330px; }
+  .palco .c2 { max-width: 370px; }
+  section[id] { scroll-margin-top: 64px; }
+  @media (max-width: 900px) {
+    .funcoes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .func { display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: 10px; align-content: center; padding: 10px; border-radius: 13px; }
+    .func svg { grid-row: 1 / span 2; align-self: center; width: 22px; height: 22px; margin: 0; }
+    .func b { font-size: .84rem; }
+    .func span { font-size: .7rem; }
+  }
+
   /* ---------- aparecer ao rolar ---------- */
   .js .rev { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
   .js .rev.vis { opacity: 1; transform: none; }
@@ -458,7 +492,17 @@
       <div>
         <span class="selo"><i></i> <span data-i18n="badge">Feito por quem pilota</span></span>
         <h1 data-i18n="h1">Cada rolê vira <span class="verde">um mapa</span> pra contar.</h1>
-        <p class="lead" data-i18n="hero_lead">Grave a trilha por GPS, descubra rotas e rode com a sua turma: clubes, conquistas e a ficha de cada piloto.</p>
+        <p class="lead" data-i18n="hero_lead">Grave o rolê, descubra rotas, encare o roadbook de rali e rode com a sua turma. Tudo num app só.</p>
+        <nav class="funcoes" aria-label="O que o app faz" data-i18n-aria="ft_aria">
+          <a class="func" href="#recursos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5" fill="currentColor" stroke="none"/></svg><b data-i18n="ft_gravar">Gravar por GPS</b><span data-i18n="ft_gravar_d">mesmo sem sinal</span></a>
+          <a class="func destaque" href="#rally"><em data-i18n="ry_new">Novo</em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 5h13l-3 4.5 3 4.5H5"/></svg><b data-i18n="nav_rally">Modo Rally</b><span data-i18n="ft_rally_d">roadbook estilo Dakar</span></a>
+          <a class="func" href="#rotas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3.5 3.5 0 000-7H9a3.5 3.5 0 010-7h6.5"/></svg><b data-i18n="routes_label">Rotas</b><span data-i18n="ft_rotas_d">descubra no mapa</span></a>
+          <a class="func" href="#notas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.8L12 16.8l-5.3 2.8 1.1-5.8L3.5 9.7l5.9-.8z"/></svg><b data-i18n="nav_notes">Três notas</b><span data-i18n="ft_notas_d">dificuldade, piso e beleza</span></a>
+          <a class="func" href="#grupos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5.2a3.2 3.2 0 010 5.8M17.5 14.8c2.1.6 3.5 2.5 3.5 5.2"/></svg><b data-i18n="grp_label">Rolê em grupo</b><span data-i18n="ft_grupo_d">convite, chat e mapa</span></a>
+          <a class="func" href="#clubes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8-7.5 9.5-4.3-1.5-7.5-4.9-7.5-9.5V6z"/><path d="M12 9v6M9 12h6"/></svg><b data-i18n="clubes_label">Clubes</b><span data-i18n="ft_clubes_d">ache a sua turma</span></a>
+          <a class="func" href="#comunidade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-8-4.6-8-10.5A4.5 4.5 0 0112 6.6a4.5 4.5 0 018 2.9C20 15.4 12 20 12 20z"/></svg><b data-i18n="nav_community">Comunidade</b><span data-i18n="ft_com_d">siga, curta e comente</span></a>
+          <a class="func" href="#selos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 21l5-2.8 5 2.8-1.5-7"/></svg><b data-i18n="selos_label">Conquistas</b><span data-i18n="ft_selos_d">selos do seu GPS</span></a>
+        </nav>
         <div class="acoes" id="baixar">
           <a class="btn btn-cheio" href="mailto:contato@roadforyou.com?subject=Quero%20testar%20o%20Roadfy" data-mail-subject>
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3.2c-.2.2-.3.5-.3.9v15.8c0 .4.1.7.3.9L13 12 4 3.2zm10.1 9.8l2.6 2.6-9.5 5.4 6.9-8zm4.3-1.6c.6.4.6 1.2 0 1.6l-1.6.9-2.9-2.8 2.9-2.8 1.6 1.1zM7.2 2.9l9.5 5.4-2.6 2.6-6.9-8z"/></svg>
@@ -581,7 +625,7 @@
   </section>
 
   <!-- DESCOBRIR -->
-  <section class="notas" style="border-top:1px solid var(--borda)">
+  <section id="rotas" class="notas" style="border-top:1px solid var(--borda)">
     <div class="wrap">
       <div class="cab rev">
         <span class="rotulo" data-i18n="routes_label">Rotas</span>
