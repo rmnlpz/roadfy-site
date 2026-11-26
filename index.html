@@ -18,8 +18,11 @@
 <meta property="og:image" content="https://roadforyou.com/img/og.jpg">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="font" type="font/woff2" href="fonts/archivo.woff2" crossorigin>
 <link rel="preload" as="image" href="img/topo-feed.webp" fetchpriority="high">
 <style>
+/* Archivo (SIL OFL 1.1, fonts/OFL.txt), reduzida aos pesos 600–900, larguras 100–125% e ao latim. */
+@font-face { font-family: "Archivo"; src: url("fonts/archivo.woff2") format("woff2"); font-weight: 600 900; font-stretch: 100% 125%; font-display: swap; }
 /* =====================================================================
    Roadfy — noite na trilha.
    Fundo quase preto com curvas de nível, verde neon como luz, âmbar de
@@ -44,6 +47,7 @@
   --max: 1240px;
   --r: 26px;
   --sans: "Segoe UI Variable Display", "Segoe UI Variable Text", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --display: "Archivo", "Segoe UI Variable Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", "Cascadia Code", "Roboto Mono", Menlo, Consolas, monospace;
   --ease: cubic-bezier(.16, 1, .3, 1);
 }
@@ -59,9 +63,9 @@ a { color: inherit; }
 ::selection { background: var(--neon); color: var(--neon-ink); }
 :focus-visible { outline: 2px solid var(--neon); outline-offset: 3px; border-radius: 8px; }
 .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 24px; }
-h1, h2, h3 { margin: 0; font-weight: 800; letter-spacing: -.045em; line-height: .98; text-wrap: balance; }
-h2 { font-size: clamp(2.4rem, 5.2vw, 4.5rem); }
-h3 { font-size: 1.22rem; letter-spacing: -.02em; line-height: 1.2; }
+h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 800; font-stretch: 116%; letter-spacing: -.035em; line-height: 1; text-wrap: balance; }
+h2 { font-size: clamp(2.2rem, 4.6vw, 4rem); }
+h3 { font-size: 1.16rem; font-weight: 700; font-stretch: 106%; letter-spacing: -.01em; line-height: 1.2; }
 p { margin: 0; }
 
 /* grão de filme por cima de tudo, bem de leve */
@@ -117,7 +121,7 @@ body::after {
   transition: background .3s, border-color .3s, box-shadow .3s;
 }
 .menu.rolou .menu-in { background: rgba(7,11,9,.78); border-color: var(--line-2); box-shadow: 0 20px 50px -20px rgba(0,0,0,.8); }
-.logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 1.18rem; letter-spacing: -.035em; }
+.logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--display); font-weight: 800; font-stretch: 118%; font-size: 1.12rem; letter-spacing: -.02em; }
 .logo img { width: 30px; height: 30px; border-radius: 9px; box-shadow: 0 0 0 1px var(--line-2), 0 0 24px -6px var(--neon-glow); }
 .menu nav { display: flex; align-items: center; gap: 4px; margin-left: auto; }
 .menu nav a { text-decoration: none; color: var(--muted); font-size: .9rem; font-weight: 600; padding: 8px 12px; border-radius: 999px; transition: color .2s, background .2s; }
@@ -216,7 +220,8 @@ section { position: relative; padding: 150px 0; overflow-x: clip; }
 .novidade:hover { border-color: rgba(86,255,149,.6); background: rgba(86,255,149,.12); }
 .novidade .tag { padding: 4px 9px; border-radius: 999px; background: var(--neon); color: var(--neon-ink); font: 800 .64rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
 .novidade svg { width: 14px; height: 14px; color: var(--neon); }
-.topo h1 { font-size: clamp(2.9rem, 4.7vw, 4.6rem); line-height: .95; letter-spacing: -.05em; margin-bottom: 20px; }
+.topo h1 { font-size: clamp(2.4rem, 3.95vw, 3.9rem); font-stretch: 106%; line-height: .98; letter-spacing: -.04em; font-weight: 900; margin-bottom: 18px; }
+@media (min-width: 961px) and (max-height: 800px) { .topo h1 { font-size: clamp(2.3rem, 3.5vw, 3.3rem); } .topo .lead { margin-bottom: 20px; } .funcs { margin-bottom: 20px; } .novidade { margin-bottom: 20px; } }
 .topo .lead { margin-bottom: 26px; }
 
 .funcs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 26px; max-width: 640px; }
@@ -268,7 +273,7 @@ section { position: relative; padding: 150px 0; overflow-x: clip; }
 .corre-fila { display: flex; width: max-content; animation: corre 46s linear infinite; }
 .corre-fila.volta { animation-direction: reverse; animation-duration: 58s; margin-top: 10px; }
 .corre-fila span { display: inline-flex; align-items: center; gap: 26px; padding-right: 26px; white-space: nowrap;
-  font-size: clamp(1.5rem, 2.6vw, 2.3rem); font-weight: 800; letter-spacing: -.035em; }
+  font-family: var(--display); font-size: clamp(1.35rem, 2.3vw, 2.05rem); font-weight: 800; font-stretch: 120%; letter-spacing: -.02em; }
 .corre-fila span::after { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--neon); box-shadow: 0 0 14px var(--neon); }
 .corre-fila.volta span { color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.28); }
 .corre-fila.volta span::after { background: transparent; border: 1px solid rgba(86,255,149,.6); box-shadow: none; }
@@ -324,13 +329,13 @@ section { position: relative; padding: 150px 0; overflow-x: clip; }
 .bandeira { height: 30px; background: repeating-conic-gradient(#EDEFEE 0 25%, #050706 0 50%) 0 0 / 30px 30px; animation: largada 3s linear infinite; opacity: .95; }
 @keyframes largada { to { background-position: 60px 0; } }
 .rally-marca { position: absolute; left: 50%; top: 150px; transform: translateX(-50%); z-index: 0; pointer-events: none; white-space: nowrap;
-  font-size: clamp(9rem, 26vw, 24rem); font-weight: 900; letter-spacing: -.07em; line-height: .8; color: transparent;
+  font-family: var(--display); font-size: clamp(7.5rem, 22vw, 20rem); font-weight: 900; font-stretch: 125%; letter-spacing: -.04em; line-height: .8; color: transparent;
   -webkit-text-stroke: 1px rgba(255,181,71,.13); }
 .rally .wrap { position: relative; z-index: 1; }
 .rally-par { padding-top: 120px; display: grid; grid-template-columns: 1fr 1.05fr; gap: 60px; align-items: center; }
 .rally .cap { color: var(--amber); }
 .etiq-novo { display: inline-block; margin-left: 2px; padding: 4px 9px; border-radius: 999px; background: var(--neon); color: var(--neon-ink); font: 800 .62rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; vertical-align: middle; box-shadow: 0 0 20px -4px var(--neon-glow); }
-.rally h2 { font-size: clamp(2.6rem, 5.6vw, 4.8rem); margin-bottom: 24px; }
+.rally h2 { font-size: clamp(2.4rem, 4.9vw, 4.3rem); margin-bottom: 24px; }
 .rally h2 .verde { background: linear-gradient(100deg, var(--amber) 0%, #FFE2A8 40%, var(--neon) 75%, var(--neon) 100%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; }
 .rally .lead { color: #C4CCC7; }
 .rally .lista li::before { border-color: rgba(255,181,71,.5); background-color: rgba(255,181,71,.08); box-shadow: 0 0 14px -4px rgba(255,181,71,.5);
@@ -348,7 +353,7 @@ section { position: relative; padding: 150px 0; overflow-x: clip; }
 .tulipa-ficha.t1 { left: -6%; top: 54%; }
 .tulipa-ficha.t2 { right: -4%; bottom: 6%; animation-delay: -3s; }
 .fale { margin-top: 110px; }
-.fale > h3 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); letter-spacing: -.04em; text-align: center; }
+.fale > h3 { font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 800; font-stretch: 116%; letter-spacing: -.03em; text-align: center; }
 .fale > .lead { margin: 12px auto 40px; text-align: center; }
 .glossario { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .gl { padding: 22px; }
@@ -519,7 +524,7 @@ section { position: relative; padding: 150px 0; overflow-x: clip; }
   -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 70%); mask-image: radial-gradient(ellipse at center, #000 30%, transparent 70%); }
 .final .wrap { position: relative; z-index: 1; }
 .final .ic { width: 104px; height: 104px; margin: 0 auto 36px; border-radius: 28px; box-shadow: 0 0 0 1px var(--line-2), 0 30px 80px -10px var(--neon-glow); animation: boia 6s ease-in-out infinite; }
-.final h2 { font-size: clamp(2.8rem, 7vw, 6rem); max-width: 14ch; margin: 0 auto 26px; }
+.final h2 { font-size: clamp(2.6rem, 6vw, 5.2rem); max-width: 15ch; margin: 0 auto 26px; }
 .final .lead { margin: 0 auto 38px; }
 .final .acoes { justify-content: center; }
 
@@ -575,7 +580,7 @@ section { position: relative; padding: 150px 0; overflow-x: clip; }
   .menu { top: 10px; padding: 0 10px; }
   .menu-in { gap: 10px; padding: 6px 6px 6px 12px; }
   .menu .btn { display: none; }
-  .topo h1 { font-size: clamp(2.6rem, 11.5vw, 3.4rem); }
+  .topo h1 { font-size: clamp(2.3rem, 10.4vw, 3.1rem); }
   .funcs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
   .func { display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: 10px; align-content: center; padding: 10px; }
   .func svg { grid-row: 1 / span 2; margin: 0; width: 20px; height: 20px; align-self: center; }
