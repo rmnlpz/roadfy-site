@@ -128,11 +128,6 @@
   .heroi .lead { margin-bottom: 34px; }
   .acoes { display: flex; flex-wrap: wrap; gap: 14px; }
   .nota-mini { margin-top: 22px; font-size: .88rem; color: var(--suave); }
-  .palco { position: relative; height: min(820px, 110vw); }
-  @media (min-width: 1100px) { .palco { margin-right: -70px; } }
-  .palco .celular { position: absolute; width: 50%; max-width: 380px; }
-  .palco .c1 { left: 6%; top: 40px; transform: rotate(-6deg); animation: flutuar 7s ease-in-out infinite; }
-  .palco .c2 { right: 0; top: -10px; transform: rotate(5deg); width: 57%; max-width: 430px; animation: flutuar 8s ease-in-out -2s infinite; z-index: 2; }
   @keyframes flutuar { 50% { translate: 0 -14px; } }
 
   /* ---------- faixa de números ---------- */
@@ -415,9 +410,6 @@
     position: absolute; top: -8px; right: 8px; padding: 2px 7px; border-radius: 999px; background: var(--marca); color: #04130A;
     font-style: normal; font-weight: 800; font-size: .6rem; letter-spacing: .08em; text-transform: uppercase;
   }
-  .palco { height: min(740px, 110vw); }
-  .palco .celular { max-width: 330px; }
-  .palco .c2 { max-width: 370px; }
   section[id] { scroll-margin-top: 64px; }
   @media (max-width: 900px) {
     .funcoes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -427,13 +419,61 @@
     .func span { font-size: .7rem; }
   }
 
+  /* ---------- vitrine do topo ---------- */
+  .parede { position: relative; display: flex; justify-content: center; gap: clamp(10px, 1.4vw, 22px); min-width: 0; }
+  .parede .col { flex: 1 1 0; min-width: 0; max-width: 245px; display: flex; flex-direction: column; gap: 26px; }
+  .parede .c1 { padding-top: 96px; animation: sobe 11s ease-in-out infinite alternate; }
+  .parede .c2 { padding-top: 22px; animation: desce 13s ease-in-out infinite alternate; }
+  .parede .c3 { padding-top: 66px; animation: sobe 12s ease-in-out -4s infinite alternate; }
+  @keyframes sobe { from { translate: 0 8px; } to { translate: 0 -26px; } }
+  @keyframes desce { from { translate: 0 -8px; } to { translate: 0 22px; } }
+  .mini { position: relative; }
+  .parede .celular { border-radius: 28px; padding: 5px; box-shadow: 0 0 0 1.5px #3a3532, 0 30px 60px -22px rgba(0,0,0,.9); }
+  .parede .celular img { border-radius: 23px; height: auto; }
+  .parede .celular::before { width: 13px; height: 13px; top: 10px; margin-left: -6.5px; }
+  .parede .c2 .mini:first-child .celular { box-shadow: 0 0 0 1.5px #4a443f, 0 40px 80px -24px rgba(0,0,0,.95), 0 0 90px -18px rgba(86,255,149,.5); }
+  .etiqueta {
+    position: absolute; z-index: 3; top: -13px; left: 50%; transform: translateX(-50%); white-space: nowrap; text-decoration: none;
+    padding: 5px 13px; border-radius: 999px; background: var(--marca); color: #04130A; font-size: .76rem; font-weight: 800;
+    box-shadow: 0 10px 26px -6px rgba(86,255,149,.65);
+  }
+  .etiqueta:hover { filter: brightness(1.08); }
+  @media (min-width: 901px) {
+    .heroi { padding: 0; height: clamp(740px, calc(100vh - 64px), 900px); }
+    .heroi .wrap { height: 100%; grid-template-columns: 1.08fr .92fr; align-items: stretch; }
+    .heroi .wrap > div:first-child { position: relative; z-index: 2; padding-top: 34px; }
+    .parede { margin-right: calc((var(--largura) - 100vw) / 2); height: 100%; }
+    .heroi::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 150px; z-index: 1; pointer-events: none;
+      background: linear-gradient(180deg, transparent, var(--fundo) 92%);
+    }
+  }
+  @media (min-width: 901px) and (max-width: 1280px) { .parede { margin-right: 0; } }
+  @media (min-width: 901px) and (max-height: 780px) {
+    .heroi .wrap > div:first-child { padding-top: 20px; }
+    .heroi .selo { margin-bottom: 12px; }
+    .heroi h1 { font-size: clamp(2.4rem, 3.7vw, 3.4rem); margin-bottom: 12px; }
+    .heroi .lead { margin-bottom: 16px; }
+    .funcoes { margin-bottom: 16px; }
+  }
+  @media (max-width: 900px) {
+    .parede { height: 470px; overflow: hidden; margin: 8px -20px 0; padding: 0 12px; gap: 10px;
+      -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent); mask-image: linear-gradient(180deg, #000 72%, transparent); }
+    .parede .col { gap: 18px; }
+    .parede .c1 { padding-top: 62px; } .parede .c2 { padding-top: 22px; } .parede .c3 { padding-top: 44px; }
+    .parede .celular { border-radius: 18px; padding: 3px; }
+    .parede .celular img { border-radius: 15px; }
+    .parede .celular::before { width: 7px; height: 7px; top: 7px; margin-left: -3.5px; }
+    .etiqueta { font-size: .62rem; padding: 4px 8px; top: -11px; }
+  }
+
   /* ---------- aparecer ao rolar ---------- */
   .js .rev { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
   .js .rev.vis { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .js .rev { opacity: 1; transform: none; transition: none; }
-    .trilha-fundo path, .palco .celular, .pulsa, .selo i, .ficha-t { animation: none; }
+    .trilha-fundo path, .parede .col, .pulsa, .selo i, .ficha-t { animation: none; }
   }
 
   /* ---------- telas pequenas ---------- */
@@ -451,9 +491,6 @@
     .barra nav a:not(.btn-mini) { display: none; }
     .barra nav { gap: 12px; }
     .barra nav a.btn-mini { white-space: nowrap; }
-    .palco { height: min(560px, 120vw); margin-top: 10px; }
-    .palco .c1 { left: 2%; width: 46%; }
-    .palco .c2 { right: 2%; width: 50%; }
   }
   @media (max-width: 520px) { .barra nav a.btn-mini { display: none; } }
 </style>
@@ -512,9 +549,19 @@
         </div>
         <p class="nota-mini" data-i18n="soon">Em breve no Google Play · Android</p>
       </div>
-      <div class="palco" aria-hidden="false">
-        <div class="celular c1"><img src="img/tela-mapa.webp" alt="Mapa de rotas do Roadfy em satélite, com o traçado de uma rota em verde" data-i18n-alt="a_mapa" width="738" height="1528" fetchpriority="high"></div>
-        <div class="celular c2"><img src="img/tela-feed.webp" alt="Feed do Roadfy com a foto de uma moto em uma trilha e o resumo do rolê: 86,2 km" data-i18n-alt="a_feed" width="1080" height="2240" fetchpriority="high"></div>
+      <div class="parede">
+        <div class="col c1">
+          <div class="mini"><a class="etiqueta" href="#rotas" data-i18n="g_mapa">Mapa de rotas</a><div class="celular"><img src="img/topo-mapa.webp" alt="Mapa de rotas do Roadfy em satélite, com o traçado de uma rota em verde" data-i18n-alt="a_mapa" width="600" height="1242"></div></div>
+          <div class="mini"><div class="celular"><img src="img/topo-gravar.webp" alt="Tela de gravação com cronômetro, distância, subida e os botões Pausar e Finalizar" data-i18n-alt="a_gravar" width="600" height="1244"></div></div>
+        </div>
+        <div class="col c2">
+          <div class="mini"><a class="etiqueta" href="#comunidade" data-i18n="g_feed">Feed</a><div class="celular"><img src="img/topo-feed.webp" alt="Feed do Roadfy com a foto de uma moto em uma trilha e o resumo do rolê: 86,2 km" data-i18n-alt="a_feed" width="600" height="1244" fetchpriority="high"></div></div>
+          <div class="mini"><div class="celular"><img src="img/topo-role.webp" alt="Tela do rolê com o traçado verde no mapa de satélite, fotos e estatísticas" data-i18n-alt="a_role" width="600" height="1244"></div></div>
+        </div>
+        <div class="col c3">
+          <div class="mini"><a class="etiqueta" href="#rally" data-i18n="nav_rally">Modo Rally</a><div class="celular"><img src="img/topo-rally-2.webp" alt="Modo Rally esperando o GPS, na nota 1 de 10, com a tulipa da nota seguinte" data-i18n-alt="a_rally2" width="600" height="1240"></div></div>
+          <div class="mini"><div class="celular"><img src="img/topo-piloto.webp" alt="Perfil do piloto com a moto, o capacete e 504,1 km rodados" data-i18n-alt="a_piloto" width="600" height="1244"></div></div>
+        </div>
       </div>
     </div>
   </div>
